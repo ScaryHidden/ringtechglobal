@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ring Tech Global | Modern Network Solutions</title>
+    <!-- Basic SEO tags -->
+    <meta name="description"
+        content="Ring Tech Global provides next-generation network hardware solutions for modern infrastructure.">
+    <style>
+        /* Modern CSS reset and fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        /* Allow scrolling, ensure smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* ================= Header Navigation ================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: transparent;
+        }
+
+        /* Scrolled state for the header */
+        header.scrolled {
+            padding: 16px 5%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Stylistic dot for the logo */
+        .logo::after {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            margin-bottom: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: white;
+        }
+
+        /* Animated underline effect for nav links */
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        /* Smaller header CTA button */
+        .header-cta {
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            border-radius: 50px;
+        }
+
+        /* Mobile Menu Toggle (Hidden on Desktop) */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ================= Hero Section ================= */
+        .hero-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Gradient overlay blending softly into the background color of the next section */
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 60%, var(--bg-dark) 100%);
+            z-index: 2;
+        }
+
+        .content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        .hero-container h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transform: translateZ(50px);
+        }
+
+        p.subheadline {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 400;
+            color: #f1f5f9;
+            margin-bottom: 45px;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            transform: translateZ(30px);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            transform: translateZ(40px);
+        }
+
+        /* Button Base Styles */
+        .btn {
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 1.125rem;
+            padding: 16px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6), 0 0 15px rgba(59, 130, 246, 0.8);
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: 0;
+        }
+
+        .btn-secondary:hover {
+            color: var(--bg-dark);
+            border-color: white;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ================= Page Sections ================= */
+        .section-wrapper {
+            position: relative;
+            z-index: 4;
+            background-color: var(--bg-dark);
+        }
+
+        .section {
+            padding: 100px 5%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            /* Modern text gradient */
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Solutions Grid */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .solution-card {
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        /* Top accent line on hover */
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            border-color: rgba(59, 130, 246, 0.3);
+            background-color: #233146;
+        }
+
+        .solution-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+        }
+
+        .solution-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .solution-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0b1120;
+            padding: 60px 5% 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.02em;
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(16px);
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                display: none;
+                /* hidden by default */
+            }
+
+            nav.nav-active {
+                display: block;
+                /* show when toggled via JS */
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+                padding: 10px 0;
+            }
+
+            nav a {
+                display: block;
+                padding: 20px 5%;
+                font-size: 1.1rem;
+            }
+
+            nav a::after {
+                display: none;
+                /* remove hover highlight bar for mobile */
+            }
+
+            .header-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header id="main-header">
+        <a href="#" class="logo">Ring Tech Global</a>
+
+        <nav id="mobile-nav">
+            <ul>
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#hardware">Hardware</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+
+        <a href="#contact" class="btn btn-primary header-cta"><span>Client Portal</span></a>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero-container" id="hero">
+        <!-- Video -->
+        <video class="video-bg" autoplay loop muted playsinline>
+            <source src="hero-video.mp4" type="video/mp4">
+            <source src="hero-bg.mp4" type="video/mp4">
+        </video>
+
+        <div class="overlay"></div>
+
+        <div class="content" id="interactive-content">
+            <h1>Ring Tech Global</h1>
+            <p class="subheadline">Next-Generation Network Hardware Solutions.</p>
+
+            <div class="cta-buttons">
+                <a href="#solutions" class="btn btn-primary"><span>Explore Solutions</span></a>
+                <a href="#contact" class="btn btn-secondary"><span>Get a Quote</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rest of the Homepage Structure -->
+    <main class="section-wrapper">
+
+        <!-- Solutions Section -->
+        <section class="section" id="solutions">
+            <div class="section-header">
+                <h2>Enterprise-Grade Infrastructure</h2>
+                <p>Deploy scalable, secure, and lightning-fast networking hardware designed explicitly for the modern
+                    enterprise ecosystem.</p>
+            </div>
+
+            <div class="solutions-grid">
+                <!-- Card 1 -->
+                <div class="solution-card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Core Routing</h3>
+                    <p>High-throughput edge and core layer routing solutions featuring advanced packet inspection and
+                        sub-millisecond switching latency.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="solution-card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Hardware Firewalls</h3>
+                    <p>Next-gen threat defense embedded cleanly at the hardware level. Fortified with machine learning
+                        powered intrusion prevention.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="solution-card">
+                    <div class="card-icon">🌐</div>
+                    <h3>SD-WAN Arrays</h3>
+                    <p>Intelligent traffic steering across global locations with zero-touch provisioning and unified
+                        cloud-centralized orchestration.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hardware/About Placeholder Section -->
+        <section class="section" id="hardware"
+            style="min-height: 500px; display: flex; align-items: center; justify-content: center; background-color: var(--bg-card); border-top: 1px solid rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.02);">
+            <div class="section-header" style="margin-bottom: 0;">
+                <h2>Hardware Showcase</h2>
+                <p>Interactive 3D product models goes here...</p>
+            </div>
+        </section>
+
+        <section class="section" id="about"
+            style="min-height: 400px; display: flex; align-items: center; justify-content: center;">
+            <div class="section-header" style="margin-bottom: 0;">
+                <h2>About Us</h2>
+                <p>Learn how we have been connecting the globe since 2012.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Ring Tech Global</div>
+        <p>&copy; 2026 Ring Tech Global. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- Header Scroll Effect ---
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- Mobile Menu Toggle ---
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const nav = document.getElementById('mobile-nav');
+
+        mobileBtn.addEventListener('click', () => {
+            nav.classList.toggle('nav-active');
+        });
+
+        // --- Active Nav Link Highlight & Mobile Menu Auto-close ---
+        const sections = document.querySelectorAll('section, .hero-container');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        // Close mobile menu when nav link gets clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('nav-active');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                // Add a small offset to highlight slightly earlier when scrolling down
+                if (window.scrollY >= (sectionTop - 300)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                // Ensuring current is valid and exactly matches the href fragment to prevent bugs
+                if (current && link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // --- Parallax Effect on Hero ---
+        const container = document.getElementById('hero');
+        const content = document.getElementById('interactive-content');
+
+        container.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 45;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 45;
+            content.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            content.style.transition = 'transform 0.5s ease-out';
+            content.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            setTimeout(() => {
+                content.style.transition = 'transform 0.1s ease-out';
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>
